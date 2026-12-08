@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Campaigns Resource Hub | Hitachi Vantara</title>
+
+<style>
+:root {
+  --red: #cc0000;
+  --dark: #202124;
+  --gray: #62656b;
+  --border: #dedee2;
+  --light: #fff3f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--dark);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* HEADER */
+
+.header {
+  background: var(--red);
+  color: white;
+  padding: 25px 0;
+}
+
+.header .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.header h1 {
+  font-size: 30px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.header p {
+  font-size: 14px;
+  margin: 0;
+  opacity: .95;
+}
+
+.action-strip{border:1px solid var(--border);background:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.action-copy{display:flex;flex-direction:column;gap:3px}.action-copy strong{font-size:15px}.action-copy span{color:var(--gray);font-size:12px}.action-buttons{display:flex;gap:7px;flex-wrap:wrap}.action-buttons a{border:1px solid var(--red);color:var(--red);padding:8px 10px;font-size:12px;font-weight:700}.action-buttons a:hover{background:var(--red);color:#fff}
+/* CONTENT */
+
+.main {
+  padding-top: 35px;
+  padding-bottom: 50px;
+}
+
+.section {
+  margin-bottom: 38px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--red);
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 0;
+}
+
+/* RESOURCE CARDS */
+.campaign-tile{border-top:4px solid var(--red)}
+.campaign-tile h3{margin-top:14px}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.resource-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  min-height: 195px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+
+.resource-card:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.10);
+}
+
+.resource-card:focus-visible,
+.campaign-card:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--light);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow {
+  color: var(--red);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.resource-card h3 {
+  font-size: 19px;
+  margin: 22px 0 6px;
+}
+
+.resource-card p {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+.card-action {
+  margin-top: auto;
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--red);
+  color: #ffffff;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FEATURED CAMPAIGNS */
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.campaign-card {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--red);
+  background: #ffffff;
+  padding: 25px;
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+
+.campaign-card:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.campaign-label {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.campaign-card h3 {
+  font-size: 21px;
+  margin: 17px 0 8px;
+}
+
+.campaign-card p {
+  color: var(--gray);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.campaign-action {
+  margin-top: auto;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+.footer {
+  font-size: 11px;
+  color: var(--gray);
+  padding-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .resource-grid,
+  .campaign-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container">
+
+    <div class="eyebrow">
+      HITACHI VANTARA / GLOBAL MARKETING
+    </div>
+
+    <h1>Global Campaigns Resource Hub</h1>
+
+    <p>
+      See what's planned and coming next, and contribute what your team is working on. View upcoming global events and webinars, discover live and planned campaign content, add events to the calendar, and submit new content for review and inclusion. Also access campaign playbooks, integrated campaign journeys, paid media plans and performance, and customer or partner outreach tools.
+    </p>
+
+  </div>
+</header>
+<main class="container main">
+
+<!-- ALL CAMPAIGN AND PARTNER RESOURCES -->
+<div class="resource-grid">
+<a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/Integrated-Campaign-View.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open Integrated Campaign Journey and Slide Builder in a new tab">
+      <div class="card-top">
+        <span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg></span>
+        <span class="arrow">↗</span>
+      </div>
+      <h3>Integrated Campaign Journey and Slide Builder</h3>
+      <p>Explore how messaging, content, paid media, webinars, nurture and activation tactics work together across the customer journey. Customize your view and create tailored slides or PowerPoint presentations.</p>
+      <span class="card-action">Explore campaign journeys ↗</span>
+    </a>
+
+<a
+      class="resource-card"
+      href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/Content-Library.aspx"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Content Library in a new tab"
+    >
+
+      <div class="card-top">
+
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h7l2 2h9v11H3z"/>
+            <path d="M3 7V4h9l2 3"/>
+          </svg>
+        </span>
+
+        <span class="arrow">↗</span>
+      </div>
+
+      <h3>Campaign Content &amp; Promotional Resources</h3>
+
+      <p>
+        See live and planned assets, filter by campaign, use case, audience or stage, access promotional resources, and create outreach emails or slides. Submit your team's new content for inclusion.
+      </p>
+
+      <span class="card-action">
+        Find &amp; activate content ↗
+      </span>
+
+    </a>
+
+<a
+      class="resource-card"
+      href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/Webinars-for-Sales-%26-Marketing.aspx"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Webinar Hub in a new tab"
+    >
+
+      <div class="card-top">
+
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="15" height="14" rx="1"/>
+            <path d="M17 10l5-3v10l-5-3z"/>
+          </svg>
+        </span>
+
+        <span class="arrow">↗</span>
+      </div>
+
+      <h3>Webinar Calendar &amp; Promotional Resources</h3>
+
+      <p>
+        See planned, upcoming and on-demand webinars; review event details and supporting materials, and create emails, slides or calendar reminders.
+      </p>
+
+      <span class="card-action">
+        Explore webinars &amp; resources ↗
+      </span>
+
+    </a>
+
+<a
+      class="resource-card"
+      href="https://apps.powerapps.com/play/e/default-18791e17-6159-4f52-a8d4-de814ca8284a/a/80d68583-19a8-417e-a419-53eb805eae08"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Global Events Calendar in a new tab"
+    >
+
+      <div class="card-top">
+
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="1"/>
+            <path d="M7 3v4 M17 3v4 M3 10h18 M7 14h4"/>
+          </svg>
+        </span>
+
+        <span class="arrow">↗</span>
+      </div>
+
+      <h3>Global Events Calendar</h3>
+
+      <p>
+        See events planned across regions and teams, check upcoming dates, and access the calendar to add your own event.
+      </p>
+
+      <span class="card-action">
+        Explore events &amp; dates ↗
+      </span>
+
+    </a>
+
+<a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/Paid-Media-Hub.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open Paid Media Hub in a new tab">
+      <div class="card-top">
+        <span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span>
+        <span class="arrow">↗</span>
+      </div>
+      <h3>Paid Media Planning &amp; Performance</h3>
+      <p>Explore global and partner paid media campaigns, media plans and roadmaps, performance dashboards and insights. Submit or track requests and stay current on campaign updates.</p>
+      <span class="card-action">Explore paid media resources ↗</span>
+    </a>
+
+<a
+      class="resource-card campaign-tile"
+      href="https://brand.hitachivantara.com/guidelines/guide/00542d60-e1a7-4da7-9e5f-133c03191dbc/page/866a1c87-9288-496c-81b3-34b288b00a1f"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      <span class="campaign-label">
+        Global Campaign / DMR
+      </span>
+
+      <h3>
+        Data Modernization &amp; Resilience
+      </h3>
+
+      <p>
+        Access campaign playbooks, messaging, content and activation materials to support Data Modernization &amp; Resilience programs.
+      </p>
+
+      <span class="card-action">
+        Explore campaign resources ↗
+      </span>
+
+    </a>
+
+<a
+      class="resource-card campaign-tile"
+      href="https://brand.hitachivantara.com/guidelines/guide/207608cc-f422-4ffc-93b5-773dcdece4fb/page/dfee33fc-20ed-47b3-9e85-fcfce24b1d03"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      <span class="campaign-label">
+        Global Campaign / ADF
+      </span>
+
+      <h3>
+        AI Data Foundation
+      </h3>
+
+      <p>
+        Access campaign playbooks, messaging, content and activation materials to support AI Data Foundation programs.
+      </p>
+
+      <span class="card-action">
+        Explore campaign resources ↗
+      </span>
+
+    </a>
+
+<a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/PAM-to-Partner-Email-Templates.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open PAM to Partner Email Template Hub in a new tab">
+      <div class="card-top"><span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 7 9-7"/></svg></span><span class="arrow">↗</span></div>
+      <h3>To-Partner Email Templates &amp; Customization</h3>
+      <p>Find PAM-to-partner templates by objective, category or region; customize copy, personalize from CSV lists, translate where supported, and copy or open/download Outlook and Word-compatible drafts.</p>
+      <span class="card-action">Customize partner emails ↗</span>
+    </a>
+</div>
+
+
+
+</main>
+
+
+<!-- Shared Global Campaigns Resource Hub footer -->
+<div class="gcrh-shared-footer" style="clear:both;position:relative;display:block;box-sizing:border-box;width:100%;max-width:1200px;margin:30px auto 16px;padding:0 12px;">
+  <iframe title="Global Campaigns Resource Hub — footer" src="https://emmeeterry.github.io/Global-Campaigns-Resource-Hub/news-footer.html" loading="lazy" scrolling="no" style="display:block;width:100%;height:172px;border:0;background:#fff;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<!-- End shared Global Campaigns Resource Hub footer -->
+</body>
+</html>
