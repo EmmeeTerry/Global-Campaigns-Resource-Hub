@@ -187,13 +187,25 @@ a {
   font-weight: 700;
 }
 
+/* AUDIENCE SECTIONS */
+#campaign-resources, #pam-resources { scroll-margin-top: 16px; }
+.audience-heading { align-items: center; }
+.audience-heading h2 { font-size: 23px; }
+.pam-jump { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border: 1px solid var(--red); color: var(--red); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.pam-jump:hover { background: var(--red); color: #fff; }
+.pam-jump:focus-visible, .partner-resource a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
 /* PAM-ONLY RESOURCES */
-.pam-section { margin-top: 30px; }
-.pam-heading { margin-bottom: 16px; }
+.pam-section { margin-top: 36px; border: 2px solid var(--red); background: #fff3f3; }
+.pam-section:target { box-shadow: 0 0 0 4px rgba(204,0,0,.12); }
+.pam-heading { padding: 20px 22px; background: var(--red); color: #fff; }
+.pam-heading h2 { margin: 0 0 4px; font-size: 25px; }
+.pam-heading p { margin: 0; color: #fff; font-size: 13px; }
+.pam-body { padding: 18px 20px 16px; }
 .pam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.partner-resource { margin: 13px 0 0; color: var(--gray); font-size: 12px; line-height: 1.6; }
+.pam-grid .resource-card { border-color: #e3c8c8; }
+.partner-resource { margin: 14px 0 0; color: var(--gray); font-size: 12px; line-height: 1.6; }
 .partner-resource a { color: var(--red); text-decoration: underline; font-weight: 700; }
-.partner-resource a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 /* FEATURED CAMPAIGNS */
 
@@ -285,6 +297,10 @@ a {
   .header h1 {
     font-size: 25px;
   }
+  .audience-heading h2 { font-size: 21px; }
+  .pam-heading { padding: 16px; }
+  .pam-heading h2 { font-size: 23px; }
+  .pam-body { padding: 12px; }
 }
 </style>
 </head>
@@ -309,6 +325,11 @@ a {
 <main class="container main">
 
 <!-- ALL CAMPAIGN AND PARTNER RESOURCES -->
+<section id="campaign-resources" aria-labelledby="campaign-resources-heading">
+  <div class="section-heading audience-heading">
+    <h2 id="campaign-resources-heading">Resources for Sales, PAMs &amp; Marketers</h2>
+    <a class="pam-jump" href="#pam-resources">Jump to PAM-only resources ↓</a>
+  </div>
 <div class="resource-grid">
 <a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/Integrated-Campaign-View.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open Integrated Campaign Journey and Slide Builder in a new tab">
       <div class="card-top">
@@ -427,12 +448,14 @@ a {
     </a>
 
 </div>
+</section>
 
-<section class="pam-section" aria-labelledby="pam-resources-heading">
-  <div class="section-heading pam-heading">
+<section id="pam-resources" class="pam-section" aria-labelledby="pam-resources-heading">
+  <div class="pam-heading">
     <h2 id="pam-resources-heading">PAM-only resources</h2>
-    <p>Internal tools for Partner Account Managers</p>
+    <p>Internal tools exclusively for Partner Account Managers</p>
   </div>
+  <div class="pam-body">
   <div class="pam-grid">
 <a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/PAM-to-Partner-Email-Templates.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open PAM to Partner Email Template Hub in a new tab">
       <div class="card-top"><span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 7 9-7"/></svg></span><span class="arrow">↗</span></div>
@@ -452,6 +475,7 @@ a {
     </a>
   </div>
   <p class="partner-resource"><strong>Partner-facing resource:</strong> <a href="https://partnermarketing.hitachivantara.com/home" target="_blank" rel="noopener noreferrer">Visit the Partner Marketing Hub (PMH) ↗</a> <span>Share with partners so they can access and activate their campaigns.</span></p>
+  </div>
 </section>
 
 </main>
