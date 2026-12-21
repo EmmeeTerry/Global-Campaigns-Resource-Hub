@@ -205,7 +205,7 @@ a {
 .pam-heading h2 { margin: 0 0 4px; font-size: 25px; }
 .pam-heading p { margin: 0; color: #fff; font-size: 13px; }
 .pam-body { padding: 18px 20px 16px; }
-.pam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pam-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .pam-grid .resource-card { border-color: #e3c8c8; }
 .partner-resource { margin: 14px 0 0; color: var(--gray); font-size: 12px; line-height: 1.6; }
 .partner-resource a { color: var(--red); text-decoration: underline; font-weight: 700; }
@@ -275,6 +275,8 @@ a {
 /* RESPONSIVE */
 
 @media(max-width: 850px) {
+  .pam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pam-grid > .resource-card:last-child { grid-column: 1 / -1; }
   .resource-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -477,6 +479,15 @@ a {
       <h3>Partner Marketing Engagement Dashboard: PMH Adoption &amp; Activity</h3>
       <p>See which partners are using the PMH, which campaigns they activate, and engagement across email, social media, web content syndication and asset downloads. Review the partner leaderboard and Hitachi-to-partner email and page engagement. Use these insights to recognize top performers, prioritize follow-up and help partners activate their next campaign.</p>
       <span class="card-action">See which partners are using the PMH ↗</span>
+    </a>
+    <a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/Partners-Engaged-with-Paid-Media.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open Partners Engaged with Paid Media in SharePoint in a new tab">
+      <div class="card-top">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V8h9v12M13 20V4h7v16M7 11h3M7 14h3M7 17h3M16 7h1M16 10h1M16 13h1M16 16h1"/></svg></span>
+        <span class="arrow">↗</span>
+      </div>
+      <h3>Partners Engaged with Paid Media</h3>
+      <p>Identify companies engaging with LinkedIn partner campaigns. Filter by region and date, explore click activity and download the full available company list to prioritize partner follow-up.</p>
+      <span class="card-action">View paid media engagement ↗</span>
     </a>
   </div>
   <p class="partner-resource"><strong>Partner-facing resource:</strong> <a href="https://partnermarketing.hitachivantara.com/home" target="_blank" rel="noopener noreferrer">Visit the Partner Marketing Hub (PMH) ↗</a> <span>Share with partners so they can access and activate their campaigns.</span></p>
