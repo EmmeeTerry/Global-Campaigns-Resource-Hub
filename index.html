@@ -187,6 +187,14 @@ a {
   font-weight: 700;
 }
 
+/* PAM-ONLY RESOURCES */
+.pam-section { margin-top: 30px; }
+.pam-heading { margin-bottom: 16px; }
+.pam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.partner-resource { margin: 13px 0 0; color: var(--gray); font-size: 12px; line-height: 1.6; }
+.partner-resource a { color: var(--red); text-decoration: underline; font-weight: 700; }
+.partner-resource a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
 /* FEATURED CAMPAIGNS */
 
 .campaign-grid {
@@ -263,7 +271,8 @@ a {
   }
 
   .resource-grid,
-  .campaign-grid {
+  .campaign-grid,
+  .pam-grid {
     grid-template-columns: 1fr;
   }
   .resource-grid > .resource-card:nth-child(n) { grid-column: 1 / -1; }
@@ -417,23 +426,33 @@ a {
       <span class="card-action">Explore paid media resources ↗</span>
     </a>
 
+</div>
+
+<section class="pam-section" aria-labelledby="pam-resources-heading">
+  <div class="section-heading pam-heading">
+    <h2 id="pam-resources-heading">PAM-only resources</h2>
+    <p>Internal tools for Partner Account Managers</p>
+  </div>
+  <div class="pam-grid">
 <a class="resource-card" href="https://hitachivantara.sharepoint.com/sites/To-PartnerCommunicationsFY23/SitePages/PAM-to-Partner-Email-Templates.aspx" target="_blank" rel="noopener noreferrer" aria-label="Open PAM to Partner Email Template Hub in a new tab">
       <div class="card-top"><span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 7 9-7"/></svg></span><span class="arrow">↗</span></div>
-      <h3>To-Partner Email Templates &amp; Customization</h3>
+      <h3>PAM-to-Partner Email Templates &amp; Customization</h3>
       <p>Find ready-to-use PAM-to-partner emails to promote programs, campaigns and customer-facing resources. Customize the copy, translate where supported, personalize from CSV contacts, and open or download Outlook-ready drafts.</p>
       <span class="card-action">Customize partner emails ↗</span>
     </a>
 
-    <a class="resource-card" href="https://partnermarketing.hitachivantara.com/home" target="_blank" rel="noopener noreferrer" aria-label="Preview the Partner Marketing Hub in a new tab">
+    <a class="resource-card" href="https://app.powerbi.com/links/gIqAbkZNEs?ctid=18791e17-6159-4f52-a8d4-de814ca8284a&amp;pbi_source=linkShare" target="_blank" rel="noopener noreferrer" aria-label="Open Partner Engagement Dashboard in Power BI in a new tab">
       <div class="card-top">
-        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l8 4V5L7 9H3zM7 15l2 5h3l-2-4M18 9l3-2M18 12h3M18 15l3 2"/></svg></span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 15v-4M13 15V7M18 15V4"/><path d="M7 18h13"/></svg></span>
         <span class="arrow">↗</span>
       </div>
-      <h3>Partner Marketing Hub: Customer Campaigns &amp; Resources</h3>
-      <p>Preview the campaigns, co-brandable customer content, emails and social assets available to your partners. Use this information in partner planning conversations to recommend relevant campaigns, share activation opportunities and help partners drive demand.</p>
-      <span class="card-action">Explore partner marketing campaigns ↗</span>
+      <h3>Partner Engagement Dashboard: PMH Adoption &amp; Activity</h3>
+      <p>See which partners are using the PMH, which campaigns they activate, and engagement across email, social media, web content syndication and asset downloads. Review the partner leaderboard and Hitachi-to-partner email and page engagement. Use these insights to recognize top performers, prioritize follow-up and help partners activate their next campaign.</p>
+      <span class="card-action">See which partners are using the PMH ↗</span>
     </a>
-</div>
+  </div>
+  <p class="partner-resource"><strong>Partner-facing resource:</strong> <a href="https://partnermarketing.hitachivantara.com/home" target="_blank" rel="noopener noreferrer">Visit the Partner Marketing Hub (PMH) ↗</a> <span>Share with partners so they can access and activate their campaigns.</span></p>
+</section>
 
 </main>
 
