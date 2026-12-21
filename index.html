@@ -197,7 +197,7 @@ a {
 
 /* PAM-ONLY RESOURCES */
 .pam-section { margin-top: 36px; border: 2px solid var(--red); background: #fff3f3; }
-.pam-section:target { box-shadow: 0 0 0 4px rgba(204,0,0,.12); }
+.pam-section:target, .pam-section.is-direct-landing { box-shadow: 0 0 0 4px rgba(204,0,0,.12); }
 .pam-heading { padding: 20px 22px; background: var(--red); color: #fff; }
 .pam-heading h2 { margin: 0 0 4px; font-size: 25px; }
 .pam-heading p { margin: 0; color: #fff; font-size: 13px; }
@@ -206,6 +206,8 @@ a {
 .pam-grid .resource-card { border-color: #e3c8c8; }
 .partner-resource { margin: 14px 0 0; color: var(--gray); font-size: 12px; line-height: 1.6; }
 .partner-resource a { color: var(--red); text-decoration: underline; font-weight: 700; }
+
+#pam-landing-space { display: block; height: 0; pointer-events: none; }
 
 /* FEATURED CAMPAIGNS */
 
@@ -464,12 +466,12 @@ a {
       <span class="card-action">Customize partner emails ↗</span>
     </a>
 
-    <a class="resource-card" href="https://app.powerbi.com/links/gIqAbkZNEs?ctid=18791e17-6159-4f52-a8d4-de814ca8284a&amp;pbi_source=linkShare" target="_blank" rel="noopener noreferrer" aria-label="Open Partner Engagement Dashboard in Power BI in a new tab">
+    <a class="resource-card" href="https://app.powerbi.com/links/gIqAbkZNEs?ctid=18791e17-6159-4f52-a8d4-de814ca8284a&amp;pbi_source=linkShare" target="_blank" rel="noopener noreferrer" aria-label="Open Partner Marketing Engagement Dashboard in Power BI in a new tab">
       <div class="card-top">
         <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 15v-4M13 15V7M18 15V4"/><path d="M7 18h13"/></svg></span>
         <span class="arrow">↗</span>
       </div>
-      <h3>Partner Engagement Dashboard: PMH Adoption &amp; Activity</h3>
+      <h3>Partner Marketing Engagement Dashboard: PMH Adoption &amp; Activity</h3>
       <p>See which partners are using the PMH, which campaigns they activate, and engagement across email, social media, web content syndication and asset downloads. Review the partner leaderboard and Hitachi-to-partner email and page engagement. Use these insights to recognize top performers, prioritize follow-up and help partners activate their next campaign.</p>
       <span class="card-action">See which partners are using the PMH ↗</span>
     </a>
@@ -486,5 +488,53 @@ a {
   <iframe title="Global Campaigns Resource Hub — footer" src="https://emmeeterry.github.io/Global-Campaigns-Resource-Hub/news-footer.html" loading="lazy" scrolling="no" style="display:block;width:100%;height:172px;border:0;background:#fff;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
 <!-- End shared Global Campaigns Resource Hub footer -->
+
+<!-- Extra scroll range only when arriving at the PAM section, so its header can align to the top of the viewport. -->
+<div id="pam-landing-space" aria-hidden="true"></div>
+<script>
+(function () {
+  const pamSection = document.getElementById('pam-resources');
+  const spacer = document.getElementById('pam-landing-space');
+  const pamJump = document.querySelector('.pam-jump');
+  const scrollRoot = document.scrollingElement || document.documentElement;
+  if (!pamSection || !spacer) return;
+
+  function isPamLanding() {
+    return location.hash === '#pam-resources' ||
+      (!location.hash && new URLSearchParams(location.search).get('section') === 'pam');
+  }
+
+  function preparePamLanding() {
+    if (!isPamLanding()) {
+      spacer.style.height = '0px';
+      pamSection.classList.remove('is-direct-landing');
+      return null;
+    }
+    pamSection.classList.add('is-direct-landing');
+    // Measure the page without any previously added scroll range.
+    spacer.style.height = '0px';
+    const top = Math.max(0, Math.round(pamSection.getBoundingClientRect().top + window.scrollY - 16));
+    spacer.style.height = Math.max(0, top + window.innerHeight - scrollRoot.scrollHeight + 2) + 'px';
+    return top;
+  }
+
+  function landOnPam() {
+    const top = preparePamLanding();
+    if (top !== null) window.scrollTo(0, top);
+  }
+
+  // The query parameter provides a fallback for email clients that strip URL fragments.
+  requestAnimationFrame(landOnPam);
+  window.addEventListener('pageshow', function () {
+    if (isPamLanding()) requestAnimationFrame(landOnPam);
+  });
+  window.addEventListener('hashchange', landOnPam);
+  window.addEventListener('resize', preparePamLanding);
+  if (pamJump) pamJump.addEventListener('click', function () {
+    // Also handle repeated clicks when the same hash is already active.
+    requestAnimationFrame(landOnPam);
+  });
+})();
+</script>
 </body>
 </html>
